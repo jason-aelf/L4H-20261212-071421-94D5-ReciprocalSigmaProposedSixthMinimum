@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the argument is one, the outer sum has just the reciprocal of the divisor sum of one. That divisor sum is one.",
+      "clause": "divisor-sum-definition",
+      "conclusion": "The Lean function computes the same exact rational reciprocal divisor sum that Israel defines in the signed comment.",
+      "definitions": "The power-one arithmetic sigma function sums the positive divisors themselves. The denominator is coerced to the rationals before taking its reciprocal.",
+      "dependencies": "The correspondence uses the standard Mathlib definitions for natural divisors, finite sums, and the arithmetic divisor sum at power one.",
+      "hypotheses": "Membership restricts the argument to positive naturals. Its divisors are positive, so each denominator contains the contribution of one and is nonzero.",
+      "nonvacuity": "The argument itself and one are divisors of every positive argument. In particular each admissible sum has at least the divisor-one term.",
+      "quantifiers": "For each positive argument, the outer sum ranges over all its positive divisors. The divisor sum in each denominator ranges over all positive divisors of that divisor.",
+      "scope_and_credit": "Krizek’s entry gives the sequence definition, and Israel’s signed explanation explicitly gives this same reciprocal divisor sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument zero is excluded explicitly. The argument one is allowed by positivity and gives floor one, so it is outside the sixth level.",
+      "clause": "domains-and-floor-level",
+      "conclusion": "The set in the Lean target contains precisely the positive integers that qualify for the source’s sixth floor level.",
+      "definitions": "The summation takes values in the rationals. Its integer floor uses the usual downward rounding, so the sixth level starts at six and ends before seven.",
+      "dependencies": "The argument domain uses the natural numbers, the sum uses the rationals, and the floor and its equality use the integers.",
+      "hypotheses": "The source’s positive arguments are implemented by strict positivity, and the exact floor equality supplies the remaining membership condition.",
+      "nonvacuity": "The credited sixth-level witness from the data is positive, and the recorded exact rational bounds place its floor at six.",
+      "quantifiers": "Each tested argument is a natural number, and the positivity guard applies both to the candidate by membership and to every argument quantified by the lower bound.",
+      "scope_and_credit": "This condition concerns the exact floor level used in Krizek’s sequence definition and Israel’s sixth-term comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate is a positive numeral. Its own equality comparison is reflexive, and a strictly smaller qualifying natural violates the required bound.",
+      "clause": "fixed-sixth-candidate",
+      "conclusion": "The formal assertion concerns exactly Israel’s stated candidate and fixes the level to six in the set whose least element it would be.",
+      "definitions": "The decimal candidate in the statement matches every digit of the natural numeral supplied as the least element and the sixth candidate in Israel’s comment.",
+      "dependencies": "The fixed numeral is interpreted in the natural numbers from the type of elements of the set supplied to the least-element predicate.",
+      "hypotheses": "Candidate positivity and sixth-level membership are obligations of the least-element assertion. The source gives no extra restrictions on candidate factorization or competitors.",
+      "nonvacuity": "The explicit candidate makes its attainment and minimality substantive. Choosing an unspecified minimum would leave its proposed numerical value unchecked.",
+      "quantifiers": "Israel’s proposal singles out one fixed positive integer. The Lean numeral is a constant, and qualifying comparison arguments range over all positive naturals.",
+      "scope_and_credit": "The candidate is credited to Robert Israel’s December twenty-fourth comment. The later sequence extension supplies the smaller witness credited to Hiroaki Yamanouchi.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed at the least element. Strictly smaller arguments at the same floor level invalidate minimality, including the witness supplied in the later entry data.",
+      "clause": "attainment-and-global-minimality",
+      "conclusion": "The positive direction agrees with Israel’s conjecture. A strictly smaller eligible argument establishes the negation of the universal bound and therefore of the frozen proposition.",
+      "definitions": "The least-element predicate expresses one membership obligation and the natural-number relation placing the candidate at or below each member.",
+      "dependencies": "The proof obligations use membership and the usual natural order packaged by Mathlib’s least-element predicate. The witness is checked against that same membership condition.",
+      "hypotheses": "A comparison argument is eligible precisely when it is positive and its reciprocal divisor sum has integer floor six.",
+      "nonvacuity": "The predicate requires the candidate to attain the floor itself. The later positive witness also ensures the level is inhabited independently of the candidate.",
+      "quantifiers": "The assertion requires membership at the fixed candidate and a lower bound quantified over every member of the sixth-level set.",
+      "scope_and_credit": "Israel receives credit for the sixth conjecture and Yamanouchi for the smaller sixth-level argument. The written disproof addresses this candidate’s minimality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0df204611730a8cce539c3b817bc0dc0460b01de3328b48024ee6f39784e25ef",
+  "repository": "lean4human/L4H-20261212-071421-94D5-ReciprocalSigmaProposedSixthMinimum",
+  "reviewer_operation": "site-review-zSo1FuSrGNSsbzePcUo_PTF_6XmTVyOw5ygO6gpNgAY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The encyclopedia definition specifies the least argument at a given floor. Israel’s signed comment supplies the reciprocal divisor sum, the sixth candidate, and the caveat that it may fail to be the smallest. The frozen statement and Lean cover the positive domain, both divisor sums, exact rational arithmetic, integer floor six, the exact candidate, its attainment, and the bound over all competitors. The later extension supplies a smaller witness with separate credit.",
+  "source_digest": "60baf8ac1890e712baaa6482abb1248b662aa4fdfa739bd321ff7dcbfe196e56",
+  "target_id": "proposition"
+}
