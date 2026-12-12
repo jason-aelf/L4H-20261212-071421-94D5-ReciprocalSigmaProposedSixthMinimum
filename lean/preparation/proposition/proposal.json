@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$",
+      "id": "divisor-sum-definition",
+      "lean_fragment": "  let g (k : ℕ) : ℚ :=\n    Finset.sum k.divisors (fun d => 1 / (ArithmeticFunction.sigma 1 d : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All arguments and divisors in these sums are positive integers, and the reciprocal sum is taken in the rational numbers.",
+      "id": "domains-and-floor-level",
+      "lean_fragment": "  let g (k : ℕ) : ℚ :=\n    Finset.sum k.divisors (fun d => 1 / (ArithmeticFunction.sigma 1 d : ℚ))\n  IsLeast {k : ℕ | 0 < k ∧ Int.floor (g k) = (6 : ℤ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $N=5354073974699535305124032111682002028587967786642925550857667740344000$.",
+      "id": "fixed-sixth-candidate",
+      "lean_fragment": "  IsLeast {k : ℕ | 0 < k ∧ Int.floor (g k) = (6 : ℤ)}\n    5354073974699535305124032111682002028587967786642925550857667740344000",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $N$ the least positive integer $k$ with $\\lfloor g(k)\\rfloor=6$, as Robert Israel proposed?",
+      "id": "attainment-and-global-minimality",
+      "lean_fragment": "  IsLeast {k : ℕ | 0 < k ∧ Int.floor (g k) = (6 : ℤ)}\n    5354073974699535305124032111682002028587967786642925550857667740344000",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-20f5e80f007fd7931ddfc25b2857e639bcd18e02",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition checks attainment at Israel’s candidate and requires that candidate to be a lower bound for every positive integer whose sum rounds down to six. Yamanouchi’s smaller qualifying argument gives a disproof.",
+      "credit": "Jaroslav Krizek authored the encyclopedia entry. Robert Israel proposed the sixth value in his comment of December twenty-fourth, two thousand fifteen. The December thirty-first extension credits Hiroaki Yamanouchi with the smaller sixth-level argument.",
+      "motivation": "The sixth level of the reciprocal divisor sum raises a concrete extremal question. Israel proposed a specific positive integer as its first occurrence.",
+      "statement": "For a positive integer $k$, define\n\n$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$\n\nSet $N=5354073974699535305124032111682002028587967786642925550857667740344000$.\n\nIs $N$ the least positive integer $k$ with $\\lfloor g(k)\\rfloor=6$, as Robert Israel proposed?",
+      "title": "Proposed sixth minimum for reciprocal divisor-sum totals"
+    },
+    "zh": {
+      "contribution": "冻结命题同时要求候选达到第六层，并要求第六层的每个正整数自变量都至少与候选一样大。Hiroaki Yamanouchi 的较小见证否证了最小性。",
+      "credit": "Jaroslav Krizek 撰写数列条目，Robert Israel 于二零一五年十二月二十四日的署名评论提出第六项候选。同年十二月三十一日的条目增补将第六层的较小见证归于 Hiroaki Yamanouchi。",
+      "motivation": "约数和的倒数总和按向下取整分层。第六层的极值问题询问 Robert Israel 给出的正整数是否为这一层的首个自变量。",
+      "statement": "对正整数 $k$，定义\n\n$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$\n\n令 $N=5354073974699535305124032111682002028587967786642925550857667740344000$。\n\nRobert Israel 所给的 $N$ 是否为使 $\\lfloor g(k)\\rfloor=6$ 成立的最小正整数 $k$？",
+      "title": "约数和倒数总和的第六层最小元猜测"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-071421-94D5-ReciprocalSigmaProposedSixthMinimum",
+  "review_scope": {
+    "boundary_cases": "Zero is outside the admissible argument set. At one the only divisor is one, giving sum and floor one. The lower endpoint six is included at this level, and seven is excluded.",
+    "correspondence": {
+      "conclusion": "The stated candidate must belong to the sixth floor level and be at most every positive argument in that level.",
+      "correspondence": "Mathlib’s natural divisors and divisor-sum power one give the two source sums. The rational sum, integer floor, and least-element predicate give the source membership and lower bound.",
+      "definitions": "The divisor sum adds positive divisors. The second sum adds the rational reciprocal of that divisor sum over every positive divisor of the argument.",
+      "hypotheses": "The admissible arguments are positive naturals, and membership uses the exact integer floor of a rational sum. The original conjecture requires the same level at the candidate.",
+      "reviewer": "site-review-zSo1FuSrGNSsbzePcUo_PTF_6XmTVyOw5ygO6gpNgAY",
+      "scope": "This review covers Israel’s individual sixth-term conjecture. The threshold coincidence conjecture, exact integral value question, and other proposed terms have separate source locations.",
+      "source_statement": "The sixth proposed value comes from Robert Israel’s signed December 2015 comment, read with the sequence definition of the first positive argument at each prescribed floor."
+    },
+    "dependencies": "The frozen proposition uses Mathlib’s divisors, divisor sum, rational arithmetic, integer floor, and least-element predicate. Earlier mathematical credit is supported by the encyclopedia entry and the recorded exact witness check.",
+    "domains": "The argument and both layers of divisor indices use natural numbers with positive inputs. Division and addition for the reciprocal sum are rational, and the floor is an integer.",
+    "nonvacuity": "The least-element predicate requires the candidate itself to satisfy positive membership and the stated floor. A smaller qualifying argument independently refutes the required universal bound.",
+    "preparer": "site-publication-20f5e80f007fd7931ddfc25b2857e639bcd18e02",
+    "reviewer": "site-review-zSo1FuSrGNSsbzePcUo_PTF_6XmTVyOw5ygO6gpNgAY",
+    "source_sha256": "60baf8ac1890e712baaa6482abb1248b662aa4fdfa739bd321ff7dcbfe196e56",
+    "target_digest": "e7b906c4269add42638f4dbab27a6298314ad41deb896107c772b09db2daee70"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Israel"
+    ],
+    "locator": "Comments, Robert Israel’s conjectured values of December 24, 2015, the sixth term.",
+    "path": "README.md",
+    "prior_credit": "Robert Israel proposed the sixth term. The sequence data credited to Hiroaki Yamanouchi give a smaller argument at the same floor level, which disproves the proposed minimum.",
+    "revision": "20f5e80f007fd7931ddfc25b2857e639bcd18e02",
+    "sha256": "60baf8ac1890e712baaa6482abb1248b662aa4fdfa739bd321ff7dcbfe196e56"
+  },
+  "source_digest": "60baf8ac1890e712baaa6482abb1248b662aa4fdfa739bd321ff7dcbfe196e56",
+  "sources": {
+    "README.md": {
+      "sha256": "60baf8ac1890e712baaa6482abb1248b662aa4fdfa739bd321ff7dcbfe196e56"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let g (k : ℕ) : ℚ :=\n    Finset.sum k.divisors (fun d => 1 / (ArithmeticFunction.sigma 1 d : ℚ))\n  IsLeast {k : ℕ | 0 < k ∧ Int.floor (g k) = (6 : ℤ)}\n    5354073974699535305124032111682002028587967786642925550857667740344000\n",
+    "state": "preparing",
+    "target_digest": "e7b906c4269add42638f4dbab27a6298314ad41deb896107c772b09db2daee70"
+  },
+  "target_id": "proposition"
+}
