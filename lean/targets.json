@@ -24,6 +24,30 @@
           "value": "第六项的猜测同时要求给定候选达到该层级，并要求该层级中的所有正整数自变量都不小于候选。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is outside the admissible argument set. At one the only divisor is one, giving sum and floor one. The lower endpoint six is included at this level, and seven is excluded.",
+        "correspondence": {
+          "conclusion": "The stated candidate must belong to the sixth floor level and be at most every positive argument in that level.",
+          "correspondence": "Mathlib’s natural divisors and divisor-sum power one give the two source sums. The rational sum, integer floor, and least-element predicate give the source membership and lower bound.",
+          "definitions": "The divisor sum adds positive divisors. The second sum adds the rational reciprocal of that divisor sum over every positive divisor of the argument.",
+          "hypotheses": "The admissible arguments are positive naturals, and membership uses the exact integer floor of a rational sum. The original conjecture requires the same level at the candidate.",
+          "reviewer": "site-review-zSo1FuSrGNSsbzePcUo_PTF_6XmTVyOw5ygO6gpNgAY",
+          "scope": "This review covers Israel’s individual sixth-term conjecture. The threshold coincidence conjecture, exact integral value question, and other proposed terms have separate source locations.",
+          "source_statement": "The sixth proposed value comes from Robert Israel’s signed December 2015 comment, read with the sequence definition of the first positive argument at each prescribed floor."
+        },
+        "dependencies": "The frozen proposition uses Mathlib’s divisors, divisor sum, rational arithmetic, integer floor, and least-element predicate. Earlier mathematical credit is supported by the encyclopedia entry and the recorded exact witness check.",
+        "domains": "The argument and both layers of divisor indices use natural numbers with positive inputs. Division and addition for the reciprocal sum are rational, and the floor is an integer.",
+        "evidence": {
+          "audit_sha256": "c426e1f348630ce47431772911c3ed094e72aa3ab9392e02b44710f3cb508dad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0df204611730a8cce539c3b817bc0dc0460b01de3328b48024ee6f39784e25ef"
+        },
+        "nonvacuity": "The least-element predicate requires the candidate itself to satisfy positive membership and the stated floor. A smaller qualifying argument independently refutes the required universal bound.",
+        "preparer": "site-publication-20f5e80f007fd7931ddfc25b2857e639bcd18e02",
+        "reviewer": "site-review-zSo1FuSrGNSsbzePcUo_PTF_6XmTVyOw5ygO6gpNgAY",
+        "source_sha256": "60baf8ac1890e712baaa6482abb1248b662aa4fdfa739bd321ff7dcbfe196e56",
+        "target_digest": "e7b906c4269add42638f4dbab27a6298314ad41deb896107c772b09db2daee70"
+      },
       "source": {
         "authors": [
           "Robert Israel"
@@ -34,7 +58,7 @@
         "revision": "20f5e80f007fd7931ddfc25b2857e639bcd18e02",
         "sha256": "60baf8ac1890e712baaa6482abb1248b662aa4fdfa739bd321ff7dcbfe196e56"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e7b906c4269add42638f4dbab27a6298314ad41deb896107c772b09db2daee70"
     }
   }
